@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu53pnkn4swpy"]
+
+[ext_resource type="Texture2D" uid="uid://c2xj0em5qc5jx" path="res://assets/16x16_pixel.png" id="1_hieo6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82tom"]
+size = Vector2(16, 16)
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_82tom")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.54902, 1, 0.541176, 1)
+texture = ExtResource("1_hieo6")
+
+[node name="Timers" type="Node2D" parent="."]
+
+[node name="JumpTimer" type="Timer" parent="Timers"]
+wait_time = 0.15
+one_shot = true
+
+[node name="JumpCutTimer" type="Timer" parent="Timers"]
+wait_time = 0.2
+one_shot = true
+
+[node name="JumpCutGravTimer" type="Timer" parent="Timers"]
+wait_time = 0.2
+one_shot = true
+
+[node name="FloorTimer" type="Timer" parent="Timers"]
+wait_time = 0.08
+one_shot = true
