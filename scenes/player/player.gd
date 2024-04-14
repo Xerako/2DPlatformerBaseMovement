@@ -54,14 +54,14 @@ var x_dir : int = 1 :
 		return horizontal if horizontal != 0 else x_dir
 var jump : bool = false
 
-func _process(delta):
-	update_inputs(delta)
+func _process(_delta) -> void:
+	update_inputs()
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	apply_gravity(delta)
 	move(delta)
 
-func update_inputs(delta: float) -> void:
+func update_inputs() -> void:
 	horiz_left = int(Input.is_action_pressed("left"))
 	horiz_right = int(Input.is_action_pressed("right"))
 	# if both right and left are pressed at the same time
@@ -110,7 +110,7 @@ func compute_vx(delta: float) -> void:
 	else:
 		new_velocity.x = lerpf(new_velocity.x, target_vel_x, force * delta)
 
-func compute_vy(delta: float) -> void:
+func compute_vy(_delta: float) -> void:
 	# accept a jump if grounded
 	if grounded && jumping:
 		jump_timer.stop()
