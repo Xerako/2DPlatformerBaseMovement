@@ -6,7 +6,7 @@
 
 This project is a stripped down version of the base movement controller I use in my game: **Kindled**.
 
-List of the implemented 2D Platformer mechanical systems:
+List of included 2D Platformer mechanical systems:
 - **Coyote Time**: Extra time after walking off a ledge to still accept a jump input.
 - **Jump Buffering**: Automatically trigger a jump if the player presses jump a few frames before hitting the ground.
 - **Variable Gravity**: Gravity is weaker when rising but stronger when falling. This is overrided in certain scenarios.
@@ -17,7 +17,7 @@ List of the implemented 2D Platformer mechanical systems:
 List of mechanical systems **not** included in this project:
 - **Bump Shifting/Edge Detection**: If the player would hit their head on a corner, but they have 2/3rds or more clearance, nudge their position over enough to not interrupt their jump.
 
-Less standard system that might catch you off guard:
+Less standard included mechanical systems that might catch you off guard:
 - **Instant Turn**: I track the "most recent horizontal" input and use that when computing velocity in the X direction. This prevents the player from stopping if both Left and Right inputes are pressed simultaneously (something that's seen in most games of this nature). I prefer this quicker change of direction but that may just be me.
 
 ## Godot Version
