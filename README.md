@@ -17,6 +17,7 @@ List of included 2D Platformer mechanical systems:
 
 List of mechanical systems **not** included in this project:
 - **Bump Shifting/Edge Detection**: If the player would hit their head on a corner, but they have 2/3rds or more clearance, nudge their position over enough to not interrupt their jump.
+- **Apex Modifiers**: Grant the player a moment of anti-gravity and a small burst of speed at the apex of their jump.
 
 Less standard included mechanical systems that might catch you off guard:
 - **Instant Turn**: I track the "most recent horizontal" input and use that when computing velocity in the X direction. This prevents the player from stopping if both Left and Right inputes are pressed simultaneously (something that's seen in most games of this nature). I prefer this quicker change of direction but that may just be me.
