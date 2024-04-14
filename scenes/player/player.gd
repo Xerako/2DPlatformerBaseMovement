@@ -104,14 +104,11 @@ func compute_vx(delta: float) -> void:
 	if !grounded:
 		force = force * 0.85
 	
-	# apply force
-	new_velocity.x = lerpf(new_velocity.x, target_vel_x, force * delta)
-	
 	# momentum preservation logic when applying forces
-	#if (sign(new_velocity.x) == sign(horizontal) || (horizontal == 0 && !grounded)) && absf(new_velocity.x) > absf(target_vel_x):
-		#new_velocity.x = lerpf(new_velocity.x, target_vel_x, 2.5 * delta)
-	#else:
-		#new_velocity.x = lerpf(new_velocity.x, target_vel_x, force * delta)
+	if (sign(new_velocity.x) == sign(horizontal) || (horizontal == 0 && !grounded)) && absf(new_velocity.x) > absf(target_vel_x):
+		new_velocity.x = lerpf(new_velocity.x, target_vel_x, 2.5 * delta)
+	else:
+		new_velocity.x = lerpf(new_velocity.x, target_vel_x, force * delta)
 
 func compute_vy(delta: float) -> void:
 	# accept a jump if grounded

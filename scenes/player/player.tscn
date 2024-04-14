@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3 uid="uid://bu53pnkn4swpy"]
 
-[ext_resource type="Texture2D" uid="uid://c2xj0em5qc5jx" path="res://assets/16x16_pixel.png" id="1_hieo6"]
+[ext_resource type="Texture2D" uid="uid://cyvp6e75h6p7p" path="res://assets/13x13_pixel.png" id="1_uw2n2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_82tom"]
-size = Vector2(16, 16)
+size = Vector2(13, 13)
 
 [node name="Player" type="CharacterBody2D"]
 
@@ -12,7 +12,7 @@ shape = SubResource("RectangleShape2D_82tom")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.54902, 1, 0.541176, 1)
-texture = ExtResource("1_hieo6")
+texture = ExtResource("1_uw2n2")
 
 [node name="Timers" type="Node2D" parent="."]
 
