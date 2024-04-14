@@ -6,14 +6,19 @@
 
 This project is a stripped down version of the base movement controller I use in my game: **Kindled**.
 
-Implemented 2D Platformer mechanical systems:
-- **Coyote Time**: Extra time after walking off an edge to still accept a jump input.
+List of the implemented 2D Platformer mechanical systems:
+- **Coyote Time**: Extra time after walking off a ledge to still accept a jump input.
 - **Jump Buffering**: Automatically trigger a jump if the player presses jump a few frames before hitting the ground.
-- **Bump Shifting/Edge Detection**: If the player would hit their head on a corner, but they have 2/3rds or more clearance, nudge their position over enough to not interrupt their jump.
 - **Variable Gravity**: Gravity is weaker when rising but stronger when falling. This is overrided in certain scenarios.
 - **Jump Cutting**: If the player releases jump while rising, cut the jump short. I do this by halving current Y velocity and simultaneously increasing downward gravity by a large amount for a short duration.
-- **Max Jump**: When a jump is performed, holding jump the whole time will lock the downward gravity at the weaker “rising gravity” the full jump duration, to perform a continuous arc.
-- **Variable Acceleration**: Force is applied via lerps to increase or decrease velocity when traveling in the X direction. There are various constants that are used dependent on situation. Most notably a smaller one is used if accelerating in the same direction of motion, but a stronger acceleration is imposed when changing direction. Additionally, I lerp the acceleration value if it ever changes to a smaller number, but set it immediately to a new value whenever a greater acceleration is set.
+- **Max Jump**: When a jump is performed, holding jump the whole time will lock the downward gravity at the weaker “rising gravity” for the full jump duration to perform a continuous arc.
+- **Variable Acceleration**: Force is applied via lerps to increase or decrease velocity when traveling in the X direction. There are various constants that are used dependent on situation. Most notably a smaller one is used if accelerating in the same direction of motion, but a stronger acceleration is imposed when changing direction. Additionally, I lerp the acceleration value if it ever changes to a smaller number but set it immediately to a new value whenever a greater acceleration is set.
+
+List of mechanical systems **not** included in this project:
+- **Bump Shifting/Edge Detection**: If the player would hit their head on a corner, but they have 2/3rds or more clearance, nudge their position over enough to not interrupt their jump.
+
+Less standard system that might catch you off guard:
+- **Instant Turn**: I track the "most recent horizontal" input and use that when computing velocity in the X direction. This prevents the player from stopping if both Left and Right inputes are pressed simultaneously (something that's seen in most games of this nature). I prefer this quicker change of direction but that may just be me.
 
 ## Godot Version
 
@@ -23,5 +28,7 @@ Godot *4.2.1* was used for the creation of this project.
 
 Feel free to credit me if you use this code in your project, however I don't believe I'm doing anything
 particularly revolutionary. This is just my own implementation of standard 2D Platformer movement systems.
+
+Also, please use a State Machine of some variety if you do. This code was stripped down for demonstration purposes.
 
 Xerako
