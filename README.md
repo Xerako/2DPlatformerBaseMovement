@@ -13,6 +13,7 @@ List of included 2D Platformer mechanical systems:
 - **Jump Cutting**: If the player releases jump while rising, cut the jump short. I do this by halving current Y velocity and simultaneously increasing downward gravity by a large amount for a short duration.
 - **Max Jump**: When a jump is performed, holding jump the whole time will lock the downward gravity at the weaker “rising gravity” for the full jump duration to perform a continuous arc.
 - **Variable Acceleration**: Force is applied via lerps to increase or decrease velocity when traveling in the X direction. There are various constants that are used dependent on situation. Most notably a smaller one is used if accelerating in the same direction of motion, but a stronger acceleration is imposed when changing direction. Additionally, I lerp the acceleration value if it ever changes to a smaller number but set it immediately to a new value whenever a greater acceleration is set.
+- **Momentum Preservation**: When no X input is detected or the current X input is in the direction of motion, preserve current momentum by dampening the rate of deceleration.
 
 List of mechanical systems **not** included in this project:
 - **Bump Shifting/Edge Detection**: If the player would hit their head on a corner, but they have 2/3rds or more clearance, nudge their position over enough to not interrupt their jump.
