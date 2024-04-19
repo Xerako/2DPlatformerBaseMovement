@@ -131,6 +131,6 @@ func apply_gravity(delta: float) -> void:
 		grav = grav_cut
 	
 	# apply gravity
-	new_velocity += Vector2.DOWN * grav * delta
+	new_velocity.y += grav * delta
 	# clamp falling velocity
 	new_velocity.y = clampf(new_velocity.y, -jump_speed * 10, terminal_velocity)
