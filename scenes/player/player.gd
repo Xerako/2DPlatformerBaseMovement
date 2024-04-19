@@ -49,10 +49,6 @@ var horizontal : int
 var horiz_right : int
 var horiz_left : int
 var most_recent_horiz : int
-var x_dir : int = 1 :
-	get:
-		return horizontal if horizontal != 0 else x_dir
-var jump : bool = false
 
 func _process(_delta) -> void:
 	update_inputs()
@@ -105,6 +101,7 @@ func compute_vx(delta: float) -> void:
 		force = force * 0.85
 	
 	# momentum preservation logic when applying forces
+	# this essentially uses a lower deceleration force if airborne and no horizontal input is detected
 	if (sign(new_velocity.x) == sign(horizontal) || (horizontal == 0 && !grounded)) && absf(new_velocity.x) > absf(target_vel_x):
 		new_velocity.x = lerpf(new_velocity.x, target_vel_x, 2.5 * delta)
 	else:
