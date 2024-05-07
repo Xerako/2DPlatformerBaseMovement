@@ -111,6 +111,7 @@ func compute_vy(_delta: float) -> void:
 	# accept a jump if grounded
 	if grounded && jumping:
 		jump_timer.stop()
+		jump_cut_grav_timer.stop()
 		new_velocity.y = -jump_speed
 	
 	# accept a jump cut only when rising
